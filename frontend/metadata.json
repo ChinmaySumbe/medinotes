@@ -1,0 +1,7 @@
+{
+  "name": "MediNotes",
+  "description": "A minimal demo app for doctors to record patient visits, transcribe them, generate summaries, and retrieve visit history. This app is for demonstration purposes only and should not be used with real patient data.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

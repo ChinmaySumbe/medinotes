@@ -1,0 +1,42 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Patient {
+  id         String   @id @default(cuid())
+  patient_id String   @unique
+  first_name String
+  last_name  String
+  dob        DateTime
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  visits     Visit[]
+}
+
+model Visit {
+  id          String    @id @default(cuid())
+  patient_id  String
+  doctor_id   String
+  started_at  DateTime
+  ended_at    DateTime?
+  audio_path  String?
+  transcript  String?
+  summary     String?
+  subjective  String?
+  objective   String?
+  assessment  String?
+  plan        String?
+  medications String[]  @default([])
+  allergies   String[]  @default([])
+  conditions  String[]  @default([])
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+  patient     Patient   @relation(fields: [patient_id], references: [id])
+
+  @@index([patient_id])
+}

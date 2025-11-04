@@ -1,0 +1,22 @@
+You are working in d:\Web development\projects\Medinotes.
+
+Goal: ensure the Express backend is running so the frontend login stops failing with ECONNREFUSED. Follow these stages; do not edit source files, and do not change impl.md.
+
+Stage 1 – Prisma migrate
+• Work from d:\Web development\projects\Medinotes\backend.
+• Run `npx prisma migrate dev --name init`.
+• If the command fails, capture the full error and stop.
+
+Stage 2 – Prisma generate
+• Still in the backend directory, run `npx prisma generate`.
+
+Stage 3 – Start backend
+• Run `npm run dev` and keep the process running.
+• Once you see “Backend server listening at http://localhost:3001”, print that line and leave the process up (no Ctrl+C).
+
+Stage 4 – Frontend check
+• Open a new shell in d:\Web development\projects\Medinotes.
+• Run `npm run dev` and keep it running.
+• Report the local URL Vite prints (http://localhost:3000).
+
+If any command errors, capture the output and stop so I can troubleshoot.
